@@ -1,0 +1,26 @@
+tests/dotfiles.bats
+  s_9f2a80aa0f468f::t_d328d65298a909 984,991-1010
+  s_9f2a80aa0f468f::t_554b9fb515703b 1011
+tests/ai_agents.bats
+  s_9f2a80aa0f468f::t_d328d65298a909 47-82
+docs/adding-features.md
+  s_9f2a80aa0f468f::t_54923d6d961190 221
+home/dot_config/mise/config.toml
+  s_9f2a80aa0f468f::t_bb1bf2e59da239 33-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2b017feb0efb268cd387db005d3bd360a859e537",
+  "prompts": {},
+  "sessions": {
+    "s_9f2a80aa0f468f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67464af1-5266-4886-bc97-9e5c3dd5d92c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Mark McArdle <mark.mcardle@sohonet.com>"
+    }
+  }
+}
