@@ -981,11 +981,32 @@ FAKE_TMUXINATOR
 
 @test "mise installs codex, opencode and pi as native binaries, not npm packages" {
     local config="$HOME/setmeup/home/dot_config/mise/config.toml"
-    assert_file_contains "$config" '"aqua:openai/codex"'
+    assert_file_contains "$config" '[tools."github:openai/codex"]'
     assert_file_contains "$config" '"aqua:anomalyco/opencode"'
     assert_file_contains "$config" '"github:earendil-works/pi"'
     run grep -E 'npm:(@openai/codex|opencode-ai|@earendil-works/pi-coding-agent)' "$config"
     [ "$status" -ne 0 ]
+}
+
+@test "mise installs the full codex package, not the standalone codex binary" {
+    # aqua:openai/codex downloads only the `codex` executable. Codex also needs
+    # codex-code-mode-host beside it, which only the codex-package-* archives
+    # in the GitHub release contain.
+    local config="$HOME/setmeup/home/dot_config/mise/config.toml"
+    run grep -F '"aqua:openai/codex"' "$config"
+    [ "$status" -ne 0 ]
+
+    local target
+    for target in aarch64-apple-darwin x86_64-apple-darwin \
+        aarch64-unknown-linux-musl x86_64-unknown-linux-musl; do
+        assert_file_contains "$config" "codex-package-${target}.tar.gz"
+    done
+}
+
+@test "mise config does not pin a codex version" {
+    local config="$HOME/setmeup/home/dot_config/mise/config.toml"
+    run grep -A1 -F '[tools."github:openai/codex"]' "$config"
+    [[ "$output" == *'version = "latest"'* ]]
 }
 
 @test "install-agent-skills runs Claude Code through mise without repairing the npm package" {
