@@ -1,0 +1,21 @@
+tests/dotfiles.bats
+  s_f6cfcb4dec59df::t_d69fdb20d1237e 86-95
+home/dot_config/mise/config.toml
+  s_f6cfcb4dec59df::t_e61a44dbe44232 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "359de1af1749d35d6b6469635a13cf0e772dcf1d",
+  "prompts": {},
+  "sessions": {
+    "s_f6cfcb4dec59df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37c4523a-5be6-4428-8a8d-61d5dba1a6c7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Mark McArdle <mark.mcardle@sohonet.com>"
+    }
+  }
+}
