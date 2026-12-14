@@ -98,10 +98,3 @@
     exact = true
     stripComponents = 1
     refreshPeriod = "168h"
-
-[".tmux/plugins/tmux-sessionx"]
-    type = "archive"
-    url = "https://github.com/omerxx/tmux-sessionx/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "168h"
