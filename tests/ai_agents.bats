@@ -44,7 +44,42 @@ assert_native_agent() {
 }
 
 @test "codex installed by mise is the native binary and runs" {
-    assert_native_agent 'aqua:openai/codex' codex npm-openai-codex
+    assert_native_agent 'github:openai/codex' codex npm-openai-codex
+}
+
+# Codex starts codex-code-mode-host for every tool call and looks for it next
+# to its own executable. The standalone `codex` download does not include it,
+# and Codex then fails with "failed to spawn code-mode host: host executable
+# was not found".
+@test "codex is installed with its code-mode host beside it" {
+    run mise which codex
+    [ "$status" -eq 0 ]
+    local codex_dir
+    codex_dir="$(dirname "$output")"
+
+    [ -x "$codex_dir/codex-code-mode-host" ]
+    [ ! -d "$codex_dir/codex-code-mode-host" ]
+
+    run mise which codex-code-mode-host
+    [ "$status" -eq 0 ]
+    [ "$output" = "$codex_dir/codex-code-mode-host" ]
+}
+
+@test "codex is installed with the rest of its package" {
+    run mise which codex
+    [ "$status" -eq 0 ]
+    local package_dir
+    package_dir="$(dirname "$(dirname "$output")")"
+
+    [ -x "$package_dir/bin/codex-exec-server" ]
+    [ -f "$package_dir/codex-package.json" ]
+    [ -x "$package_dir/codex-path/rg" ]
+}
+
+@test "the standalone aqua codex is no longer the active codex" {
+    run mise which codex
+    [ "$status" -eq 0 ]
+    [[ "$output" != *aqua-openai-codex* ]]
 }
 
 @test "codex config enables Playwright MCP" {

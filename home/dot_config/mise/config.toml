@@ -26,10 +26,28 @@ bun = "latest"
 # Code and opencode npm packages only work after theirs copies the real binary
 # into place. Native installs also skip the Node wrapper and dependency tree.
 "aqua:anthropics/claude-code" = "latest"
-"aqua:openai/codex" = "latest"
 "aqua:anomalyco/opencode" = "latest"
 "github:earendil-works/pi" = "latest"
 "npm:opensrc" = "latest"
+
+# Codex needs more than its `codex` executable: it starts codex-code-mode-host
+# for every tool call and looks for it beside `codex`. aqua:openai/codex
+# downloads only `codex`, so Codex fails with "failed to spawn code-mode host".
+# The codex-package-* release archives hold the whole install (bin/codex,
+# bin/codex-code-mode-host, bin/codex-exec-server, codex-path/, codex-resources/).
+# Release tags look like rust-v0.177.4, hence version_prefix. The archive is
+# named per platform because the release also has dozens of other assets that
+# mise's automatic choice would otherwise pick from.
+[tools."github:openai/codex"]
+version = "latest"
+version_prefix = "rust-v"
+bin_path = "bin"
+
+[tools."github:openai/codex".platforms]
+macos-arm64 = { asset_pattern = "codex-package-aarch64-apple-darwin.tar.gz" }
+macos-x64 = { asset_pattern = "codex-package-x86_64-apple-darwin.tar.gz" }
+linux-arm64 = { asset_pattern = "codex-package-aarch64-unknown-linux-musl.tar.gz" }
+linux-x64 = { asset_pattern = "codex-package-x86_64-unknown-linux-musl.tar.gz" }
 
 [settings]
 experimental = true
