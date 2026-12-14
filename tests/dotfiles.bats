@@ -83,8 +83,16 @@ setup() {
     assert_file_contains "$HOME/.tmux.conf" "sainnhe/tmux-fzf"
 }
 
-@test "tmux.conf includes tmux-sessionx plugin" {
-    assert_file_contains "$HOME/.tmux.conf" "omerxx/tmux-sessionx"
+# omerxx/tmux-sessionx was deleted from GitHub (the whole account returns 404),
+# so chezmoi can no longer download it. Sesh (Ctrl-a s) is the session switcher.
+@test "tmux.conf does not reference the deleted tmux-sessionx plugin" {
+    run grep -q "tmux-sessionx" "$HOME/.tmux.conf"
+    [ "$status" -ne 0 ]
+}
+
+@test "chezmoi externals do not reference the deleted tmux-sessionx plugin" {
+    run grep -rq "tmux-sessionx" "$(chezmoi source-path)/.chezmoiexternal.toml"
+    [ "$status" -ne 0 ]
 }
 
 # --- Sesh popup launcher ---

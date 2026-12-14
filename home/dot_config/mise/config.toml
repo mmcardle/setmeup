@@ -14,7 +14,8 @@ lazygit = "latest"
 gh = "latest"
 direnv = "latest"
 "aqua:joshmedeski/sesh" = "latest"
-"ubi:max-sixty/worktrunk" = { version = "latest", exe = "wt" }
+# mise removed the ubi: backend; github: puts the archive's `wt` on PATH as-is.
+"github:max-sixty/worktrunk" = "latest"
 glow = "latest"
 zoxide = "latest"
 delta = "latest"
